@@ -1,0 +1,16 @@
+[2026-01-26 20:06:23] OTP Request Started
+[2026-01-26 20:06:23] Username received: main.admin12
+[2026-01-26 20:06:23] Found user: main.admin12, Email: hadeschang244@gmail.com
+[2026-01-26 20:06:23] OTPMailer exists: No
+[2026-01-26 20:06:23] Generated OTP: 624761
+[2026-01-26 20:06:23] OTP expires at: 2026-01-26 20:16:23
+[2026-01-26 20:06:23] OTP stored in database
+[2026-01-26 20:06:23] Attempting to send email...
+[2026-01-26 20:06:23] Would send OTP 624761 to hadeschang244@gmail.com for user main.admin12
+[2026-01-26 20:06:25] mail() function returned: FALSE
+[2026-01-26 20:06:25] Email send result: FAILED
+[2026-01-26 20:06:25] Output buffer: <br />
+<b>Warning</b>:  mail(): Failed to connect to mailserver at &quot;localhost&quot; port 25, verify your &quot;SMTP&quot; and &quot;smtp_port&quot; setting in php.ini or use ini_set() in <b>C:\xampp\htdocs\junio_store\php\send_otp.php</b> on line <b>74</b><br />
+
+[2026-01-26 20:06:25] Response: {"success":false,"message":"Failed to send OTP. Try again later.","debug":{"otp":"624761","email":"hadeschang244@gmail.com"}}
+

@@ -1,0 +1,8 @@
+
+
+<FilesMatch "\.js$">
+    <If "%{HTTP_REFERER} =~ m#^http://localhost/junio_store/#">
+        Require all granted
+    </If>
+    Require all denied
+</FilesMatch>

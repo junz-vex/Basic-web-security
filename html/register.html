@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../product/plant.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+ 
+    
+  
+</head>
+<body>
+   
+    
+    
+    <header class="header">
+        <div class="flex">
+            <a href="#" class="logo"><img src="../images/not.png" width="100px" height="100px"></a>
+            <nav class="navbar">
+                <a href="#">Home</a>
+                <a id="signupToLogout" href="login.html">Log in</a>
+
+            </nav>
+        </div>
+
+    </header>
+
+ 
+
+    <main class="wrapper">
+        <div class="box-body">
+            <div class="box-form">
+                <header class="form-header">Personal Information</header>
+                <form action="../php/register.php" method="POST" id="form">
+                    <div class="column">
+                        <div class="input-box">
+                            <label for="id">Id number<span style="color: red;">*</span></label>
+                            <input type="text" id="id" name="id" 
+                            placeholder=" xxxx-xxxx" maxlength="9">
+                            <div class="error"></div>
+                        </div>
+                        <div class="input-box">
+                            <label for="fname">First Name<span style="color: red;">*</span></label>
+                            <input type="text" id="fname" name="fname"
+                            placeholder="" >
+                            <div class="error"></div>
+                        </div>
+
+                        <div class="input-box " >
+                            <label for="mname" style="display: flex;">Middle Name(<p style="color: rgb(214, 51, 51);font-size: 13px;">Optional</p>):</label>
+                            <input type="text" id="mname" name="mname"
+                             placeholder="" >
+                              <div class="error"></div>
+                        </div>
+
+                        
+                        <div class="input-box">
+                            <label for="lname">Last Name<span style="color: red;">*</span></label>
+                            <input type="text" name="lname" id="lname" 
+                              placeholder="" >
+                              <div class="error"></div>
+                        </div>
+                        
+                    </div>
+                    <div class="column">
+                        <div class="input-box"style="width: 180px;">
+                            <label for="extend_name" style="display:flex;font-size: 12px;margin-top:2px">Suffix(<p style="color: rgb(214, 51, 51);font-size: 13px;">Optional</p>)
+                                <span style="color: red;">*</span></label>
+                            <input type="text" id="extend_name" name="extend_name" placeholder=""  maxlength="3">
+                            <div class="error"></div>
+                        </div>
+                        <div class="column">
+                            <div class="input-box" style="width: 180px;">
+                                <label for="birthday">Birthday<span style="color: red;">*</span></label>
+                                <input type="date" id="birthday" name="birthday"  onchange="calculateAge()">
+                                <div class="error"></div>
+                            </div>
+    
+                            <div class="input-box"  style="width: 180px;">
+                                <label for="age">Age<span style="color: red;">*</span></label>
+                                <input type="text" id="age" name="age"  oninput="calculateBirthdate()"  >
+                                <div class="error"></div>
+                            </div>
+                            <div class="input-box"  style="width: 180px;">
+                                <label for="gender">Sex<span style="color: red;">*</span></label>
+                                <select id="gender" name="sex" type="sex" >
+                                    <option value="" hidden>Select Your Sex</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                                <div class="error"></div>
+                            </div> 
+                            
+                        </div>
+                        
+                    </div>
+                   
+                        <Header class="form-header address-header">Account Information</Header>
+                        <div class="column">
+                            <div class="input-box">
+                                <label for="email">Email<span style="color: red;">*</span></label>
+                                <input type="text" id="email" name="email" 
+                                 placeholder="" >
+                                 <div class="error"></div>
+                            </div>
+    
+                            <div class="input-box">
+                                <label for="username">Username<span style="color: red;">*</span></label>
+                                <input type="text" id="username" name="username"
+                                placeholder="" >
+                                <div class="error"></div>
+                            </div>
+                            <div class="input-box">
+                                <label for="password">Password<span style="color: red;">*</span></label>
+                                <input type="password" id="password" name="password" placeholder="">
+                                <div class="strength-meter" id="strength-meter"></div>
+                                <span class="strength-text" id="strength-text"> </span>
+                                <div class="error"></div>
+                            </div>
+
+                            <div class="input-box" style="margin-top:22px; width: 7%;">
+                                <img id="togglePassword1" src="../images/eye-icon.png" style="cursor: pointer; width: 20px;" class="fas1" onclick="togglePasswordVisibility1('password')">
+                            </div>
+ 
+                            <div class="input-box">
+                                <label for="repassword">Re-enter Password<span style="color: red;">*</span></label>
+                                <input type="password" id="repassword" name="repassword" placeholder="">
+                                <div class="success-message"></div>
+                                <div class="error"></div>
+                            </div>
+                     
+                        </div>
+                        <h3>Security Questions (for password recovery)</h3>
+                        <div class="security-section">
+                            <div class="security-group">
+                              <label>Security Question 1:</label>
+                              <select name="question1">
+                                <option value="">Select a question</option>
+                                <option value="What is your favorite color?">What is your favorite color?</option>
+                                <option value="What is your mother's maiden name?">What is your mother's maiden name?</option>
+                                <option value="What was your first pet's name?">What was your first pet's name?</option>
+                              </select>
+                              <input type="text" name="answer1" placeholder="Enter your answer">
+                            </div>
+                          
+                            <div class="security-group">
+                              <label>Security Question 2:</label>
+                              <select name="question2">
+                                <option value="">Select a question</option>
+                                <option value="What is your favorite food?">What is your favorite food?</option>
+                                <option value="What is the name of your best friend?">What is the name of your best friend?</option>
+                                <option value="What is your favorite movie?">What is your favorite movie?</option>
+                              </select>
+                              <input type="text" name="answer2" placeholder="Enter your answer">
+                            </div>
+                          
+                            <div class="security-group">
+                              <label>Security Question 3:</label>
+                              <select name="question3">
+                                <option value="">Select a question</option>
+                                <option value="What is your favorite song?">What is your favorite song?</option>
+                                <option value="What is your favorite place?">What is your favorite place?</option>
+                                <option value="What is your dream job?">What is your dream job?</option>
+                              </select>
+                              <input type="text" name="answer3" placeholder="Enter your answer">
+                            </div>
+                          </div>
+                          
+                          
+                        <Header class="form-header address-header">Personal Address</Header>
+                        <div class="column">
+                            <div class="input-box">
+                                <label for="street_purok">Purok/Street<span style="color: red;">*</span></label>
+                                <input type="text" name="street_purok" id="street_purok"  
+                                  >
+                                 <div class="error"></div>
+                            </div>
+        
+                            <div class="input-box">
+                                <label for="barangay">Barangay<span style="color: red;">*</span></label>
+                                <input type="text" name="barangay" id="barangay" 
+                              >
+                                 <div class="error"></div>
+                            </div>
+        
+                            <div class="input-box">
+                                <label for="city_municipal">City/Municipal<span style="color: red;">*</span></label>
+                                <input type="text" name="city_municipal" id="city_municipal" 
+                             >
+                                <div class="error"></div>
+                            </div>
+                        </div>
+        
+                        <div class="column">
+                            <div class="input-box">
+                                <label for="province">Province<span style="color: red;">*</span></label>
+                                <input type="text" name="province" id="province" 
+                              >
+                                <div class="error"></div>
+                            </div>
+                            <div class="input-box">
+                                <label for="country">Country<span style="color: red;">*</span></label>
+                                <input type="text" name="country" id="country"  
+                                 >
+                                <div class="error"></div>
+                            </div>
+        
+                            <div class="input-box">
+                                <label for="zipcode">Zip Code<span style="color: red;">*</span></label>
+                                <input type="text" id="zipcode"  name="zipcode" ="Ex. 8000" maxlength="4">
+                                
+                                <div class="error"></div>
+                            </div>
+                        </div>
+                        <div class="btn-create-account-container">
+                            <button type="submit" name="submit" class="btn-create-account">Create an account</button>
+                        </div>
+                    
+                </form>
+               
+               <div class="already-account">
+                    <p>Already have Account?<a href="login.html"> Click to Login</a></p>
+            </div>
+        </main>
+        
+        
+        
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+            <div class="footer-logo">
+                <a href="#" class="logo">Books</a>
+            </div>
+            <div class="footer-links">
+                <ul>
+                <li><a href="home.html">Home</a></li>
+               
+                </ul>
+            </div>
+            </div>
+            <div class="footer-bottom">
+            <p>&copy; 2024 Manga Doms All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../javascript/register.js"></script>
+</body>
+</html>
+
+
+
+     
+                        
+                           

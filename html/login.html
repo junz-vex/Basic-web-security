@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../product/product2.css">
+   
+</head>
+<body>
+  <header class="header">
+    <div class="flex">
+        <a href="#" class="logo"><img src="../images/not.png" width="100px" height="100px"></a>
+        <nav class="navbar">
+            
+            <a id="signupToLogout" href="register.html">Sign up</a>
+        </nav>
+    </div>
+</header>
+
+<div class="main">
+  <div class="main-tag">
+      <h1> Log In To<br><span>Access More Books</span></h1>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.
+          Delectus saepe vel deleniti amet voluptate quae aliquam
+          cum doloribus, dolorem omnis, rem ipsum et distinctio ex
+          corporis iure nulla. Odit, blanditiis?</p>
+      <img src="../images/image.png" alt="">
+  </div>
+</div>
+
+<main class="wrapper">
+  
+        <div class="box-body">
+            <div class="box-form">
+                <header class="form-header">Log in</header>
+                <div id="error-message" class="error-message"></div>
+                <form id="loginForm" action="../php/login.php" method="POST">
+                      <div class="input-box">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" name="username" placeholder="">
+                        <div class="error" ></div>
+                    </div>
+                
+                    
+                    <div class="input-box">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" name="password" placeholder="">
+                        <img id="togglePassword1" src="../images/eye-icon.png" style="cursor: pointer; width: 20px;position:relative; bottom: 27px; left: 308px;" 
+                        class="fas1" onclick="togglePasswordVisibility1('password')">
+
+                        <div class="error-password"><i class='bx bx-error-alt'></i></div>
+                    </div>
+                    
+                    <div class="btn-create-account-container">
+                      <button type="submit" name="submit" class="btn-create-account" id="login-button">Login</button>
+
+                    </div>                    
+                    
+                    
+
+                      <p id="forgot-password" style="margin:0;display:none;font-size: 13px;">Forgot your password? <a href="../html/reset-password.html" style="color:rgb(0, 81, 255);">Click here.</a></p>
+                
+                  
+                  </form>
+       
+        </div>
+
+       
+        <div class="already-account">
+            <p>Don't have Account?<a id="registerLink" href="../html/register.html"> Click to Register</a></p>
+        </div>
+</main>
+<footer>
+    <div class="footer-container">
+      <div class="footer-content">
+        <div class="footer-logo">
+            <a href="#" class="logo">Books</a>
+        </div>
+        <div class="footer-links">
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <!-- <li><a href="#">About Us</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Contact</a></li> -->
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024  Manga Doms.. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+  
+  <script src="../javascript/login.js"> </script>
+
+
+
+
+
+</body>
+</html>
